@@ -1,0 +1,234 @@
+<div>
+  <h2 id="page-heading" data-cy="ReglementHeading">
+    <span jhiTranslate="smahouseApp.reglement.home.title">Reglements</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="smahouseApp.reglement.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-reglement"
+        [routerLink]="['/reglement/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="smahouseApp.reglement.home.createLabel">Create a new Reglement</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (reglements().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="smahouseApp.reglement.home.notFound">No Reglements found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="idreg">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.reglement.idreg">Idreg</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="annee">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.reglement.annee">Annee</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="date">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.reglement.date">Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="montant">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.reglement.montant">Montant</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="montantlettres">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.reglement.montantlettres">Montantlettres</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="motif">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.reglement.motif">Motif</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="observ1">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.reglement.observ1">Observ 1</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="observ2">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.reglement.observ2">Observ 2</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="observ3">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.reglement.observ3">Observ 3</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="reste">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.reglement.reste">Reste</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="locataire.id">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.reglement.locataire">Locataire</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="moi.id">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.reglement.moi">Moi</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="utilidateur.id">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.reglement.utilidateur">Utilidateur</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="locataireRef.id">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.reglement.locataireRef">Locataire Ref</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="moiRef.id">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.reglement.moiRef">Moi Ref</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="utilidateurRef.id">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.reglement.utilidateurRef">Utilidateur Ref</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody infinite-scroll (scrolled)="loadNextPage()" [infiniteScrollDisabled]="!hasMorePage()" [infiniteScrollDistance]="0">
+          @for (reglement of reglements(); track trackId(reglement)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/reglement', reglement.id, 'view']">{{ reglement.id }}</a>
+              </td>
+              <td>{{ reglement.idreg }}</td>
+              <td>{{ reglement.annee }}</td>
+              <td>{{ reglement.date | formatMediumDatetime }}</td>
+              <td>{{ reglement.montant }}</td>
+              <td>{{ reglement.montantlettres }}</td>
+              <td>{{ reglement.motif }}</td>
+              <td>{{ reglement.observ1 }}</td>
+              <td>{{ reglement.observ2 }}</td>
+              <td>{{ reglement.observ3 }}</td>
+              <td>{{ reglement.reste }}</td>
+              <td>
+                @if (reglement.locataire) {
+                  <div>
+                    <a [routerLink]="['/locataire', reglement.locataire.id, 'view']">{{ reglement.locataire.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (reglement.moi) {
+                  <div>
+                    <a [routerLink]="['/moi', reglement.moi.id, 'view']">{{ reglement.moi.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (reglement.utilidateur) {
+                  <div>
+                    <a [routerLink]="['/utilidateur', reglement.utilidateur.id, 'view']">{{ reglement.utilidateur.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (reglement.locataireRef) {
+                  <div>
+                    <a [routerLink]="['/locataire', reglement.locataireRef.id, 'view']">{{ reglement.locataireRef.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (reglement.moiRef) {
+                  <div>
+                    <a [routerLink]="['/moi', reglement.moiRef.id, 'view']">{{ reglement.moiRef.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (reglement.utilidateurRef) {
+                  <div>
+                    <a [routerLink]="['/utilidateur', reglement.utilidateurRef.id, 'view']">{{ reglement.utilidateurRef.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/reglement', reglement.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/reglement', reglement.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(reglement)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

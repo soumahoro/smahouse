@@ -1,0 +1,93 @@
+{
+  "annotations": {
+    "changelogDate": "20250807094304"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "idreg",
+      "fieldType": "Long",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "annee",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "date",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "montant",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "montantlettres",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "motif",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "observ1",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "observ2",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "observ3",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "reste",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "Reglement",
+  "pagination": "infinite-scroll",
+  "relationships": [
+    {
+      "otherEntityName": "locataire",
+      "relationshipName": "locataire",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "moi",
+      "relationshipName": "moi",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "utilidateur",
+      "relationshipName": "utilidateur",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "locataire",
+      "otherEntityRelationshipName": "reglements",
+      "relationshipName": "locataireRef",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "moi",
+      "otherEntityRelationshipName": "reglements",
+      "relationshipName": "moiRef",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "utilidateur",
+      "otherEntityRelationshipName": "reglements",
+      "relationshipName": "utilidateurRef",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

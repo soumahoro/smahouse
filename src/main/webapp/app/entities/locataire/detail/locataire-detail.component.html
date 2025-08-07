@@ -1,0 +1,102 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (locataire(); as locataireRef) {
+      <div>
+        <h2 data-cy="locataireDetailsHeading"><span jhiTranslate="smahouseApp.locataire.detail.title">Locataire</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ locataireRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.locataire.idloc">Idloc</span></dt>
+          <dd>
+            <span>{{ locataireRef.idloc }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.locataire.arriere">Arriere</span></dt>
+          <dd>
+            <span>{{ locataireRef.arriere }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.locataire.date">Date</span></dt>
+          <dd>
+            <span>{{ locataireRef.date | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.locataire.datedepart">Datedepart</span></dt>
+          <dd>
+            <span>{{ locataireRef.datedepart | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.locataire.fonction">Fonction</span></dt>
+          <dd>
+            <span>{{ locataireRef.fonction }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.locataire.loyer">Loyer</span></dt>
+          <dd>
+            <span>{{ locataireRef.loyer }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.locataire.motifdepart">Motifdepart</span></dt>
+          <dd>
+            <span>{{ locataireRef.motifdepart }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.locataire.nationalite">Nationalite</span></dt>
+          <dd>
+            <span>{{ locataireRef.nationalite }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.locataire.nom">Nom</span></dt>
+          <dd>
+            <span>{{ locataireRef.nom }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.locataire.numpiece">Numpiece</span></dt>
+          <dd>
+            <span>{{ locataireRef.numpiece }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.locataire.observation">Observation</span></dt>
+          <dd>
+            <span>{{ locataireRef.observation }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.locataire.statut">Statut</span></dt>
+          <dd>
+            <span>{{ locataireRef.statut }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.locataire.telephone">Telephone</span></dt>
+          <dd>
+            <span>{{ locataireRef.telephone }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.locataire.typepiece">Typepiece</span></dt>
+          <dd>
+            <span>{{ locataireRef.typepiece }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.locataire.appartement">Appartement</span></dt>
+          <dd>
+            @if (locataire()!.appartement) {
+              <div>
+                <a [routerLink]="['/appartement', locataire()!.appartement?.id, 'view']">{{ locataireRef.appartement?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.locataire.appartementRef">Appartement Ref</span></dt>
+          <dd>
+            @if (locataire()!.appartementRef) {
+              <div>
+                <a [routerLink]="['/appartement', locataire()!.appartementRef?.id, 'view']">{{ locataireRef.appartementRef?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/locataire', locataireRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

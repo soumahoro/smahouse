@@ -1,0 +1,21 @@
+{
+  "annotations": {
+    "changelogDate": "20250807094259"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "an",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "libelle",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Annee",
+  "pagination": "infinite-scroll",
+  "relationships": [],
+  "searchEngine": "no"
+}
