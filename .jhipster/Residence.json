@@ -1,0 +1,58 @@
+{
+  "annotations": {
+    "changelogDate": "20250807094305"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "idres",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "ilot",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "localisation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "observation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "quartier",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "ville",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Residence",
+  "pagination": "infinite-scroll",
+  "relationships": [
+    {
+      "otherEntityName": "appartement",
+      "otherEntityRelationshipName": "residenceRef",
+      "relationshipName": "appartements",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "proprietaire",
+      "relationshipName": "proprietaire",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "proprietaire",
+      "otherEntityRelationshipName": "residences",
+      "relationshipName": "proprietaireRef",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

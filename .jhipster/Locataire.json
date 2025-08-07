@@ -1,0 +1,90 @@
+{
+  "annotations": {
+    "changelogDate": "20250807094301"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "idloc",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "arriere",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "date",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "datedepart",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "fonction",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "loyer",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "motifdepart",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "nationalite",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "nom",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "numpiece",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "observation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "statut",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "telephone",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "typepiece",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Locataire",
+  "pagination": "infinite-scroll",
+  "relationships": [
+    {
+      "otherEntityName": "reglement",
+      "otherEntityRelationshipName": "locataireRef",
+      "relationshipName": "reglements",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "appartement",
+      "relationshipName": "appartement",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "appartement",
+      "otherEntityRelationshipName": "locataires",
+      "relationshipName": "appartementRef",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

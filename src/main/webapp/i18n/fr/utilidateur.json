@@ -1,0 +1,34 @@
+{
+  "smahouseApp": {
+    "utilidateur": {
+      "home": {
+        "title": "Utilidateurs",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Utilidateur",
+        "createOrEditLabel": "Créer ou éditer un Utilidateur",
+        "notFound": "Aucun Utilidateur trouvé"
+      },
+      "created": "Un nouveau Utilidateur a été créé avec l'identifiant {{ param }}",
+      "updated": "Le Utilidateur avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le Utilidateur avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Utilidateur {{ id }} ?"
+      },
+      "detail": {
+        "title": "Utilidateur"
+      },
+      "id": "ID",
+      "iduser": "Iduser",
+      "login": "Login",
+      "nom": "Nom",
+      "prenom": "Prenom",
+      "dateDeNaissance": "Date De Naissance",
+      "motdepasse": "Motdepasse",
+      "email": "Email",
+      "photo": "Photo",
+      "pwd": "Pwd",
+      "role": "Role",
+      "reglements": "Reglements"
+    }
+  }
+}

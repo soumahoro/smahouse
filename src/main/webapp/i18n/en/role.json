@@ -1,0 +1,9 @@
+{
+  "smahouseApp": {
+    "Role": {
+      "null": "",
+      "ADMIN": "ADMIN",
+      "USER": "USER"
+    }
+  }
+}

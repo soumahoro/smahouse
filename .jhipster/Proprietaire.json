@@ -1,0 +1,41 @@
+{
+  "annotations": {
+    "changelogDate": "20250807094303"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "idpro",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "date",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "nom",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "residenceName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "tel",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Proprietaire",
+  "pagination": "infinite-scroll",
+  "relationships": [
+    {
+      "otherEntityName": "residence",
+      "otherEntityRelationshipName": "proprietaireRef",
+      "relationshipName": "residences",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no"
+}
