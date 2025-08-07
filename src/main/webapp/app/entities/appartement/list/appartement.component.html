@@ -1,0 +1,142 @@
+<div>
+  <h2 id="page-heading" data-cy="AppartementHeading">
+    <span jhiTranslate="smahouseApp.appartement.home.title">Appartements</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="smahouseApp.appartement.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-appartement"
+        [routerLink]="['/appartement/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="smahouseApp.appartement.home.createLabel">Create a new Appartement</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (appartements().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="smahouseApp.appartement.home.notFound">No Appartements found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="idapp">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.appartement.idapp">Idapp</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="libelle">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.appartement.libelle">Libelle</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="loyer">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.appartement.loyer">Loyer</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nbrepieces">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.appartement.nbrepieces">Nbrepieces</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="taux">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.appartement.taux">Taux</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="residence.id">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.appartement.residence">Residence</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="residenceRef.id">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.appartement.residenceRef">Residence Ref</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody infinite-scroll (scrolled)="loadNextPage()" [infiniteScrollDisabled]="!hasMorePage()" [infiniteScrollDistance]="0">
+          @for (appartement of appartements(); track trackId(appartement)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/appartement', appartement.id, 'view']">{{ appartement.id }}</a>
+              </td>
+              <td>{{ appartement.idapp }}</td>
+              <td>{{ appartement.libelle }}</td>
+              <td>{{ appartement.loyer }}</td>
+              <td>{{ appartement.nbrepieces }}</td>
+              <td>{{ appartement.taux }}</td>
+              <td>
+                @if (appartement.residence) {
+                  <div>
+                    <a [routerLink]="['/residence', appartement.residence.id, 'view']">{{ appartement.residence.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (appartement.residenceRef) {
+                  <div>
+                    <a [routerLink]="['/residence', appartement.residenceRef.id, 'view']">{{ appartement.residenceRef.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/appartement', appartement.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/appartement', appartement.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(appartement)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

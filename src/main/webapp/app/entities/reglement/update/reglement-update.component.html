@@ -1,0 +1,201 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-reglement-heading" data-cy="ReglementCreateUpdateHeading" jhiTranslate="smahouseApp.reglement.home.createOrEditLabel">
+        Create or edit a Reglement
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="smahouseApp.reglement.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let idregRef = editForm.get('idreg')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_idreg" jhiTranslate="smahouseApp.reglement.idreg">Idreg</label>
+          <input type="number" class="form-control" name="idreg" id="field_idreg" data-cy="idreg" formControlName="idreg" />
+          @if (idregRef.invalid && (idregRef.dirty || idregRef.touched)) {
+            <div>
+              @if (editForm.get('idreg')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              <small class="form-text text-danger" [hidden]="!editForm.get('idreg')?.errors?.number" jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_annee" jhiTranslate="smahouseApp.reglement.annee">Annee</label>
+          <input type="number" class="form-control" name="annee" id="field_annee" data-cy="annee" formControlName="annee" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_date" jhiTranslate="smahouseApp.reglement.date">Date</label>
+          <div class="d-flex">
+            <input
+              id="field_date"
+              data-cy="date"
+              type="datetime-local"
+              class="form-control"
+              name="date"
+              formControlName="date"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_montant" jhiTranslate="smahouseApp.reglement.montant">Montant</label>
+          <input type="number" class="form-control" name="montant" id="field_montant" data-cy="montant" formControlName="montant" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_montantlettres" jhiTranslate="smahouseApp.reglement.montantlettres">Montantlettres</label>
+          <textarea
+            class="form-control"
+            name="montantlettres"
+            id="field_montantlettres"
+            data-cy="montantlettres"
+            formControlName="montantlettres"
+          ></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_motif" jhiTranslate="smahouseApp.reglement.motif">Motif</label>
+          <input type="text" class="form-control" name="motif" id="field_motif" data-cy="motif" formControlName="motif" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_observ1" jhiTranslate="smahouseApp.reglement.observ1">Observ 1</label>
+          <input type="text" class="form-control" name="observ1" id="field_observ1" data-cy="observ1" formControlName="observ1" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_observ2" jhiTranslate="smahouseApp.reglement.observ2">Observ 2</label>
+          <input type="text" class="form-control" name="observ2" id="field_observ2" data-cy="observ2" formControlName="observ2" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_observ3" jhiTranslate="smahouseApp.reglement.observ3">Observ 3</label>
+          <input type="text" class="form-control" name="observ3" id="field_observ3" data-cy="observ3" formControlName="observ3" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_reste" jhiTranslate="smahouseApp.reglement.reste">Reste</label>
+          <input type="number" class="form-control" name="reste" id="field_reste" data-cy="reste" formControlName="reste" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_locataire" jhiTranslate="smahouseApp.reglement.locataire">Locataire</label>
+          <select
+            class="form-control"
+            id="field_locataire"
+            data-cy="locataire"
+            name="locataire"
+            formControlName="locataire"
+            [compareWith]="compareLocataire"
+          >
+            <option [ngValue]="null"></option>
+            @for (locataireOption of locatairesSharedCollection; track $index) {
+              <option [ngValue]="locataireOption">{{ locataireOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_moi" jhiTranslate="smahouseApp.reglement.moi">Moi</label>
+          <select class="form-control" id="field_moi" data-cy="moi" name="moi" formControlName="moi" [compareWith]="compareMoi">
+            <option [ngValue]="null"></option>
+            @for (moiOption of moisSharedCollection; track $index) {
+              <option [ngValue]="moiOption">{{ moiOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_utilidateur" jhiTranslate="smahouseApp.reglement.utilidateur">Utilidateur</label>
+          <select
+            class="form-control"
+            id="field_utilidateur"
+            data-cy="utilidateur"
+            name="utilidateur"
+            formControlName="utilidateur"
+            [compareWith]="compareUtilidateur"
+          >
+            <option [ngValue]="null"></option>
+            @for (utilidateurOption of utilidateursSharedCollection; track $index) {
+              <option [ngValue]="utilidateurOption">{{ utilidateurOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_locataireRef" jhiTranslate="smahouseApp.reglement.locataireRef">Locataire Ref</label>
+          <select
+            class="form-control"
+            id="field_locataireRef"
+            data-cy="locataireRef"
+            name="locataireRef"
+            formControlName="locataireRef"
+            [compareWith]="compareLocataire"
+          >
+            <option [ngValue]="null"></option>
+            @for (locataireOption of locatairesSharedCollection; track $index) {
+              <option [ngValue]="locataireOption">{{ locataireOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_moiRef" jhiTranslate="smahouseApp.reglement.moiRef">Moi Ref</label>
+          <select class="form-control" id="field_moiRef" data-cy="moiRef" name="moiRef" formControlName="moiRef" [compareWith]="compareMoi">
+            <option [ngValue]="null"></option>
+            @for (moiOption of moisSharedCollection; track $index) {
+              <option [ngValue]="moiOption">{{ moiOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_utilidateurRef" jhiTranslate="smahouseApp.reglement.utilidateurRef">Utilidateur Ref</label>
+          <select
+            class="form-control"
+            id="field_utilidateurRef"
+            data-cy="utilidateurRef"
+            name="utilidateurRef"
+            formControlName="utilidateurRef"
+            [compareWith]="compareUtilidateur"
+          >
+            <option [ngValue]="null"></option>
+            @for (utilidateurOption of utilidateursSharedCollection; track $index) {
+              <option [ngValue]="utilidateurOption">{{ utilidateurOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
