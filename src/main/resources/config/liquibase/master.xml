@@ -12,7 +12,20 @@
     <property name="timeType" value="time(6)" dbms="mysql"/>
 
     <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250807094259_added_entity_Administrateur.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250807094300_added_entity_Annee.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250807094301_added_entity_Appartement.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250807094302_added_entity_Locataire.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250807094303_added_entity_Moi.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250807094304_added_entity_Proprietaire.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250807094305_added_entity_Reglement.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250807094306_added_entity_Residence.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250807094307_added_entity_Utilidateur.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20250807094301_added_entity_constraints_Appartement.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250807094302_added_entity_constraints_Locataire.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250807094305_added_entity_constraints_Reglement.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250807094306_added_entity_constraints_Residence.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>

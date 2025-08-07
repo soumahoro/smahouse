@@ -1,0 +1,29 @@
+{
+  "annotations": {
+    "changelogDate": "20250807094303"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "idmois",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "mois",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Moi",
+  "pagination": "infinite-scroll",
+  "relationships": [
+    {
+      "otherEntityName": "reglement",
+      "otherEntityRelationshipName": "moiRef",
+      "relationshipName": "reglements",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no"
+}

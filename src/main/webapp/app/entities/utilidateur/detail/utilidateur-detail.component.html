@@ -1,0 +1,72 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (utilidateur(); as utilidateurRef) {
+      <div>
+        <h2 data-cy="utilidateurDetailsHeading"><span jhiTranslate="smahouseApp.utilidateur.detail.title">Utilidateur</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ utilidateurRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.utilidateur.iduser">Iduser</span></dt>
+          <dd>
+            <span>{{ utilidateurRef.iduser }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.utilidateur.login">Login</span></dt>
+          <dd>
+            <span>{{ utilidateurRef.login }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.utilidateur.nom">Nom</span></dt>
+          <dd>
+            <span>{{ utilidateurRef.nom }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.utilidateur.prenom">Prenom</span></dt>
+          <dd>
+            <span>{{ utilidateurRef.prenom }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.utilidateur.dateDeNaissance">Date De Naissance</span></dt>
+          <dd>
+            <span>{{ utilidateurRef.dateDeNaissance | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.utilidateur.motdepasse">Motdepasse</span></dt>
+          <dd>
+            <span>{{ utilidateurRef.motdepasse }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.utilidateur.email">Email</span></dt>
+          <dd>
+            <span>{{ utilidateurRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.utilidateur.photo">Photo</span></dt>
+          <dd>
+            <span>{{ utilidateurRef.photo }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.utilidateur.pwd">Pwd</span></dt>
+          <dd>
+            <span>{{ utilidateurRef.pwd }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.utilidateur.role">Role</span></dt>
+          <dd>
+            <span [jhiTranslate]="'smahouseApp.Role.' + (utilidateurRef.role ?? 'null')">{{
+              { null: '', ADMIN: 'ADMIN', USER: 'USER' }[utilidateurRef.role ?? 'null']
+            }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/utilidateur', utilidateurRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

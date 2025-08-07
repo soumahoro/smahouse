@@ -50,6 +50,21 @@ public class CacheConfiguration {
             createCache(cm, sma.house.domain.User.class.getName());
             createCache(cm, sma.house.domain.Authority.class.getName());
             createCache(cm, sma.house.domain.User.class.getName() + ".authorities");
+            createCache(cm, sma.house.domain.Administrateur.class.getName());
+            createCache(cm, sma.house.domain.Annee.class.getName());
+            createCache(cm, sma.house.domain.Appartement.class.getName());
+            createCache(cm, sma.house.domain.Appartement.class.getName() + ".locataires");
+            createCache(cm, sma.house.domain.Locataire.class.getName());
+            createCache(cm, sma.house.domain.Locataire.class.getName() + ".reglements");
+            createCache(cm, sma.house.domain.Moi.class.getName());
+            createCache(cm, sma.house.domain.Moi.class.getName() + ".reglements");
+            createCache(cm, sma.house.domain.Proprietaire.class.getName());
+            createCache(cm, sma.house.domain.Proprietaire.class.getName() + ".residences");
+            createCache(cm, sma.house.domain.Reglement.class.getName());
+            createCache(cm, sma.house.domain.Residence.class.getName());
+            createCache(cm, sma.house.domain.Residence.class.getName() + ".appartements");
+            createCache(cm, sma.house.domain.Utilidateur.class.getName());
+            createCache(cm, sma.house.domain.Utilidateur.class.getName() + ".reglements");
             // jhipster-needle-ehcache-add-entry
         };
     }

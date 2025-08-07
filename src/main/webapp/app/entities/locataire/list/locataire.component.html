@@ -1,0 +1,214 @@
+<div>
+  <h2 id="page-heading" data-cy="LocataireHeading">
+    <span jhiTranslate="smahouseApp.locataire.home.title">Locataires</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="smahouseApp.locataire.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-locataire"
+        [routerLink]="['/locataire/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="smahouseApp.locataire.home.createLabel">Create a new Locataire</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (locataires().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="smahouseApp.locataire.home.notFound">No Locataires found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="idloc">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.locataire.idloc">Idloc</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="arriere">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.locataire.arriere">Arriere</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="date">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.locataire.date">Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="datedepart">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.locataire.datedepart">Datedepart</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fonction">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.locataire.fonction">Fonction</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="loyer">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.locataire.loyer">Loyer</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="motifdepart">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.locataire.motifdepart">Motifdepart</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nationalite">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.locataire.nationalite">Nationalite</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nom">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.locataire.nom">Nom</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numpiece">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.locataire.numpiece">Numpiece</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="observation">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.locataire.observation">Observation</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="statut">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.locataire.statut">Statut</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="telephone">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.locataire.telephone">Telephone</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="typepiece">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.locataire.typepiece">Typepiece</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="appartement.id">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.locataire.appartement">Appartement</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="appartementRef.id">
+              <div class="d-flex">
+                <span jhiTranslate="smahouseApp.locataire.appartementRef">Appartement Ref</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody infinite-scroll (scrolled)="loadNextPage()" [infiniteScrollDisabled]="!hasMorePage()" [infiniteScrollDistance]="0">
+          @for (locataire of locataires(); track trackId(locataire)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/locataire', locataire.id, 'view']">{{ locataire.id }}</a>
+              </td>
+              <td>{{ locataire.idloc }}</td>
+              <td>{{ locataire.arriere }}</td>
+              <td>{{ locataire.date | formatMediumDatetime }}</td>
+              <td>{{ locataire.datedepart | formatMediumDatetime }}</td>
+              <td>{{ locataire.fonction }}</td>
+              <td>{{ locataire.loyer }}</td>
+              <td>{{ locataire.motifdepart }}</td>
+              <td>{{ locataire.nationalite }}</td>
+              <td>{{ locataire.nom }}</td>
+              <td>{{ locataire.numpiece }}</td>
+              <td>{{ locataire.observation }}</td>
+              <td>{{ locataire.statut }}</td>
+              <td>{{ locataire.telephone }}</td>
+              <td>{{ locataire.typepiece }}</td>
+              <td>
+                @if (locataire.appartement) {
+                  <div>
+                    <a [routerLink]="['/appartement', locataire.appartement.id, 'view']">{{ locataire.appartement.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (locataire.appartementRef) {
+                  <div>
+                    <a [routerLink]="['/appartement', locataire.appartementRef.id, 'view']">{{ locataire.appartementRef.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/locataire', locataire.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/locataire', locataire.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(locataire)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

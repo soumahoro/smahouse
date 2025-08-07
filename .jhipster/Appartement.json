@@ -1,0 +1,54 @@
+{
+  "annotations": {
+    "changelogDate": "20250807094301"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "idapp",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "libelle",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "loyer",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "nbrepieces",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "taux",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "Appartement",
+  "pagination": "infinite-scroll",
+  "relationships": [
+    {
+      "otherEntityName": "locataire",
+      "otherEntityRelationshipName": "appartementRef",
+      "relationshipName": "locataires",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "residence",
+      "relationshipName": "residence",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "residence",
+      "otherEntityRelationshipName": "appartements",
+      "relationshipName": "residenceRef",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

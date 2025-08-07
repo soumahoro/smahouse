@@ -1,0 +1,50 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (proprietaire(); as proprietaireRef) {
+      <div>
+        <h2 data-cy="proprietaireDetailsHeading"><span jhiTranslate="smahouseApp.proprietaire.detail.title">Proprietaire</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ proprietaireRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.proprietaire.idpro">Idpro</span></dt>
+          <dd>
+            <span>{{ proprietaireRef.idpro }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.proprietaire.date">Date</span></dt>
+          <dd>
+            <span>{{ proprietaireRef.date | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.proprietaire.nom">Nom</span></dt>
+          <dd>
+            <span>{{ proprietaireRef.nom }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.proprietaire.residenceName">Residence Name</span></dt>
+          <dd>
+            <span>{{ proprietaireRef.residenceName }}</span>
+          </dd>
+          <dt><span jhiTranslate="smahouseApp.proprietaire.tel">Tel</span></dt>
+          <dd>
+            <span>{{ proprietaireRef.tel }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/proprietaire', proprietaireRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>
